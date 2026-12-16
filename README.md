@@ -1,44 +1,60 @@
-# Colify Dark Factory — Multi-Agent Coding Factory on BAND
+# Colify Dark Factory — Exposure Track Submission
 
-Standalone MIT-licensed repository for the **Starfield Labs x BAND Dark Factory Hackathon** (Dec 14–21, 2026).
+> **Event:** Dark Factory Hackathon (Starfield Labs × BAND, Dec 14–21, 2026)  
+> **Team:** `Colify Dark Factory` — John Mok (`Ching Wang Mok`), Colify  
+> **Track:** `exposure` (`stage-1/` through `stage-4/` — all 4 stages verified in `--mode isolated`)  
+> **License:** MIT
 
-See [`FACTORY.md`](./FACTORY.md) for the full multi-seat architecture, mandate design, empirical calibration history, and judge reproducibility instructions.
+This repository contains the complete, unmodified 4-stage submission built autonomously by our **5-seat heterogeneous BAND Desktop + Antigravity ACP coding factory** (`3 × Gemini 4 Neon High` on Planner / Plan Reviewer / Optimizer Builder 2 + `2 × Gemini 4 Hydrogen High` on API/UI Builder 1 / Checker) running our empirically validated **Six-Step Scientific Method Loop + Epistemic Skepticism** workflow — with **zero human steering** after each stage's single initial dispatch.
+
+See [`FACTORY.md`](./FACTORY.md) for the complete factory architecture, heterogeneous model routing rationale, three-stage controlled ablation evidence (`Phase A` topology ladder → `Phase B` mental-model ladder → `Phase C` homogeneous Hydrogen vs heterogeneous Neon+Hydrogen **`26/26` unanimous sweep**), measured delivery times (`8h 08m 45s`), `$0` incremental API spend, and full reproducibility instructions.
 
 ## Repository Layout
 
 ```text
 .
-├── AGENTS.md                           # Generic standing mandate router for BAND seats
-├── FACTORY.md                          # Factory architecture, seat boundaries, calibration & judge quickstart
-├── LICENSE                             # MIT License
-├── mandates/                           # Active generic seat mandates (exact seat-name matched)
+├── AGENTS.md                 # Generic standing mandate router for BAND seats
+├── FACTORY.md                # Full factory architecture, 3-phase ablations, catches, costs & standup guide
+├── LICENSE                   # MIT License
+├── README.md                 # This submission overview & judge quickstart
+├── usage.json                # Generated via `python -m harness usage` (ACP disclosure in FACTORY.md)
+├── room-1.json               # Unchanged Band Console full-session export — Stage 1
+├── room-2.json               # Unchanged Band Console full-session export — Stage 2
+├── room-3.json               # Unchanged Band Console full-session export — Stage 3
+├── room-4.json               # Unchanged Band Console full-session export — Stage 4
+├── mandates/                 # 100% generic, zero-track-vocab standing mandates (Gate 1 matched)
 │   ├── factory-planner.md
 │   ├── factory-plan-reviewer.md
 │   ├── factory-builder.md
 │   ├── factory-builder-2.md
 │   └── factory-checker.md
-├── mandate-packs/                      # Swappable generic workflow packs for controlled ablation
-│   ├── combo-a-acos/                   # ACOS Substantial Change + G3 parallel worktrees
-│   ├── combo-b-scientific/             # Pure 6-step Scientific Method loop
-│   └── combo-c-hybrid/                 # Dual-Engine: ACOS Contract Track + Scientific Discovery Track
-├── scripts/
-│   ├── check_mandate.py                # Zero-dependency mandate linter (catches DQ leaks)
-│   ├── sync_seat_mandates.py           # Fail-closed 3-layer mandate sync & BAND SHA-256 skill locker
-│   ├── export_room.py                  # Paginated BAND room exporter with secret redaction
-│   ├── verify_offline_container.sh     # Clean Docker build + --network none startup verifier
-│   └── record_room.sh                  # Local X11 BAND Desktop room recorder (ffmpeg)
-├── tests/
-│   └── bad_mandate_fixture.md          # Negative control fixture for check_mandate.py
-└── room-export/
-    └── README.md                       # Destination for exported BAND Desktop room transcripts
+├── stage-1/                  # Self-contained Stage 1 service (Exact Rolling-Horizon SSP + WAL SQLite)
+├── stage-2/                  # Self-contained Stage 2 service (+ Submodular Shared-Bundle + Dashboard UI)
+├── stage-3/                  # Self-contained Stage 3 service (+ Action-Hypergraph Cohort Budget-Split + as_of)
+└── stage-4/                  # Self-contained Stage 4 service (+ Semi-Markov Bayes Hypergraph + Bitemporal UI)
 ```
 
-## Pre-Submission Checklist
+## Verified Results Snapshot
 
-- [ ] `python3 scripts/check_mandate.py mandates/*.md` exits `0` with `0 findings`
-- [ ] Official `python -m harness check <repo> --track exposure` exits `0` (`0 problem(s)`)
-- [ ] Official `python -m harness run --track exposure --repo <fresh-clone> --all --mode isolated` claims all completed stages cleanly
-- [ ] Unchanged Band Console `Download full session` room export(s) (`room.json` or `room-1..4.json`) committed with zero human steering after dispatch
-- [ ] Zero API keys, `.env` files, symlinks, or nested `.git` directories committed
-- [ ] Demo video (`<=5 min`) includes live BAND Desktop / Band Console room recording + handoff + working app
-- [ ] PDF presentation deck exported and attached on Starfield Labs Event Hub under team `Colify Dark Factory`
+| Verification Gate | Result | Highlights |
+|---|---|---|
+| **Offline `harness check`** | **PASS (`0 problem(s)`)** | All 5 mandates 100% generic, 4/4 unchanged full room logs, reciprocal `@handle` teamwork, 0 secrets |
+| **Isolated `harness run --all`** | **4 / 4 Stages Claimed** | `stage-1`..`stage-4` all `claimed: true` (`share: 1.0`, `highest_contiguous: 1..4`, `32/32` Stage 4 checks) |
+| **Stage 1 & 2 Unified Benchmark** | **All-Time #1 (`30.71M` / `22.78M`)** | `10/10` seeds won vs All-Hydrogen · `9/9` hidden probes · S2 max req **`0.0633s`** (`2.5×` faster) |
+| **Stage 3 & 4 Stress Audit** | **`16/16` Quarters PASS (`16/16` wins)** | `207,205` HTTP calls, `0` errors · up to **`-18.24%`** vs All-Hydrogen · `largest()` `0.405s` (S3) / `0.337s` (S4) |
+| **Stage 4 Dashboard UI** | **PASS (`0` external reqs)** | Self-hosted bitemporal (`As Of` + `Known`) enterprise UI verified on desktop & mobile viewports |
+| **Git & Room Integrity** | **Clean & Unmodified** | `52.9%` Builder / `47.1%` Builder 2 / `0%` Planner app LOC · `1` dispatch/room · `0` follow-ups · `0` ACP drops |
+
+## Judge Quickstart
+
+```bash
+# 1. Offline compliance & hygiene check
+python -m harness check . --track exposure
+
+# 2. Full isolated offline container verification across all 4 stages
+python -m harness run --track exposure --repo . --all --mode isolated
+
+# 3. Manual Stage 4 container build & live UI inspection (see stage-4/RUN.md)
+docker build -t exposure-stage-4 ./stage-4
+docker run --rm --network none -p 8080:8080 -e PORT=8080 exposure-stage-4
+```
