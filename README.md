@@ -45,16 +45,24 @@ See [`FACTORY.md`](./FACTORY.md) for the complete factory architecture, heteroge
 | **Stage 4 Dashboard UI** | **PASS (`0` external reqs)** | Self-hosted bitemporal (`As Of` + `Known`) enterprise UI verified on desktop & mobile viewports |
 | **Git & Room Integrity** | **Clean & Unmodified** | `52.9%` Builder / `47.1%` Builder 2 / `0%` Planner app LOC · `1` dispatch/room · `0` follow-ups · `0` ACP drops |
 
+## What We Reused
+
+- **Official Kickoff Repo (`starfield-buildathon-2026`):** Specifications, `world_1..4` simulators, and conformance harness used unmodified.
+- **Standard Open-Source Runtime:** Python 3.12 standard library (including `sqlite3`) and `uvicorn` (raw ASGI — zero FastAPI/Pydantic/ORM frameworks; see `stage-*/requirements.txt`).
+- **Generic Band Mandates:** Our own track-agnostic 5-seat Scientific Method Loop mandates (`mandates/`). All code in `stage-1/` through `stage-4/` was generated autonomously from scratch inside the recorded Band rooms.
+
 ## Judge Quickstart
 
+Run the official harness commands from the kickoff repository (`starfield-buildathon-2026`), passing the path to a fresh clone of this repo (`REPO=/path/to/colify-dark-factory-exposure`):
+
 ```bash
-# 1. Offline compliance & hygiene check
-python -m harness check . --track exposure
+# 1. Offline compliance & hygiene check (Gates 1, 2, mandates, transcripts, secrets)
+python -m harness check "$REPO" --track exposure
 
-# 2. Full isolated offline container verification across all 4 stages
-python -m harness run --track exposure --repo . --all --mode isolated
+# 2. Full isolated offline container verification across all 4 stages (enforces zero outbound network)
+python -m harness run --track exposure --repo "$REPO" --all --mode isolated
 
-# 3. Manual Stage 4 container build & live UI inspection (see stage-4/RUN.md)
-docker build -t exposure-stage-4 ./stage-4
-docker run --rm --network none -p 8080:8080 -e PORT=8080 exposure-stage-4
+# 3. Manual Stage 4 container build & live UI inspection (http://127.0.0.1:8080/dashboard; see stage-4/RUN.md)
+docker build -t exposure-stage-4 "$REPO/stage-4"
+docker run --rm -p 8080:8080 -e PORT=8080 -v exposure_data:/data exposure-stage-4
 ```
